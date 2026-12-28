@@ -26,7 +26,14 @@ body{font-family:'DM Sans',sans-serif;background:#FAF6F2;color:#2C1810;max-width
 .tabs{display:flex;overflow-x:auto;background:#FAF6F2;border-bottom:1px solid #E8D5CE;scrollbar-width:none;position:sticky;top:0;z-index:10}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;padding:.7rem .85rem;font-size:11.5px;font-weight:500;color:#7A6055;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
-.tab.active{color:#8B4A4A;border-bottom-color:#8B4A4A}
+.tab::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-right:6px;vertical-align:1px}
+.tab.active{color:var(--ac);border-bottom-color:var(--ac);background:var(--ts)}
+#wo,.t-wo{--ac:#8B4A4A;--ts:#F3E4E2}#planner,.t-planner{--ac:#5E7F6E;--ts:#E4EEE8}#package,.t-package{--ac:#A67C2E;--ts:#F6ECD6}#venue,.t-venue{--ac:#4F6F8F;--ts:#E1EAF2}#vendor,.t-vendor{--ac:#8A5A83;--ts:#EFE3EE}
+.panel{border-top:3px solid var(--ac)}
+.panel .sec-title{color:var(--ac)}
+#package .pkg-sw-btn.active{background:var(--ac);border-color:var(--ac)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--ts);color:var(--ac);border:1px solid var(--ac);border-radius:999px;padding:.5rem 1.1rem;font-size:12px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 .panel{display:none;padding:1.25rem}
 .panel.active{display:block}
 .sec-desc{font-size:12.5px;color:#7A6055;line-height:1.6;margin-bottom:.9rem}
@@ -93,11 +100,11 @@ body{font-family:'DM Sans',sans-serif;background:#FAF6F2;color:#2C1810;max-width
 .testi-more-info{flex:1}
 .testi-more-title{font-size:12.5px;font-weight:500;color:#2C1810}
 .testi-more-sub{font-size:11px;color:#7A6055}
-.venue-allin-btn{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#8B4A4A,#6B3535);border-radius:14px;padding:1.1rem;text-decoration:none;color:white;margin-bottom:.75rem}
+.venue-allin-btn{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#2F5D55,#244A44);border-radius:14px;padding:1.1rem;text-decoration:none;color:white;margin-bottom:.75rem}
 .vai-icon{width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .vai-info{flex:1}
 .vai-title{font-size:13px;font-weight:500;color:white;margin-bottom:2px}
-.vai-sub{font-size:11px;color:rgba(255,255,255,.75)}
+.vai-sub{font-size:11px;color:#CFE3DD}
 .socmed-bar{display:flex;flex-direction:column;gap:.6rem;padding:1.25rem;border-top:1px solid #E8D5CE;background:#FAF6F2}
 .socmed-title{font-size:11px;font-weight:500;color:#7A6055;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.2rem}
 .soc-btn{display:flex;align-items:center;gap:10px;background:white;border:1px solid #E8D5CE;border-radius:12px;padding:.65rem .9rem;text-decoration:none;color:inherit}
@@ -212,11 +219,11 @@ body{font-family:'DM Sans',sans-serif;background:#FAF6F2;color:#2C1810;max-width
 </div>
 
 <div class="tabs">
-  <div class="tab active" onclick="switchTab('wo')">WO D-Day</div>
-  <div class="tab" onclick="switchTab('planner')">Wedding Planner</div>
-  <div class="tab" onclick="switchTab('package')">Full Package</div>
-  <div class="tab" onclick="switchTab('venue')">Package + Venue</div>
-  <div class="tab" onclick="switchTab('vendor')">Vendor & Venue</div>
+  <div class="tab t-wo active" onclick="switchTab('wo')">WO D-Day</div>
+  <div class="tab t-planner" onclick="switchTab('planner')">Wedding Planner</div>
+  <div class="tab t-package" onclick="switchTab('package')">Full Package</div>
+  <div class="tab t-venue" onclick="switchTab('venue')">Package + Venue</div>
+  <div class="tab t-vendor" onclick="switchTab('vendor')">List Vendor</div>
 </div>
 
 <!-- PANEL: WEDDING PLANNER — Standard dulu, baru Premium -->
@@ -490,19 +497,19 @@ body{font-family:'DM Sans',sans-serif;background:#FAF6F2;color:#2C1810;max-width
     </div>
   </div>
 
-  <a class="venue-allin-btn" href="https://megrashywedding.com/partner"><div class="vai-info"><div class="vai-title">Lihat venue partner kami</div><div class="vai-sub">Daftar lengkap venue di megrashywedding.com</div></div><span style="font-size:18px">›</span></a>
+  <a class="venue-allin-btn" href="https://megrashywedding.com/partner"><span class="vai-icon" style="font-size:20px">📍</span><div class="vai-info"><div class="vai-title">Lihat venue partner kami</div><div class="vai-sub">Daftar lengkap venue di megrashywedding.com</div></div><span style="font-size:18px">›</span></a>
 
   <a class="cta-btn" href="https://wa.me/628987841273?text=Halo%20Megrashy%2C%20saya%20sudah%20lihat%20pricelist%20dan%20ingin%20konsultasi.%0A%0ANama%3A%0ATanggal%20acara%3A%0AVenue%3A%0APerkiraan%20tamu%3A%0APaket%20yang%20diminati%3A" target="_blank" style="display:block;text-align:center;margin-top:.5rem">Tanya paket + venue →</a>
 </div>
 
-<!-- PANEL: VENDOR & VENUE -->
+<!-- PANEL: LIST VENDOR -->
 <div id="vendor" class="panel">
   <div class="sec-title">Vendor pilihan kami</div>
-  <div class="vcats"><div class="vcat">Catering</div><div class="vtags"><span class="vtag">Destiny Catering</span><span class="vtag">Kartika Catering</span><span class="vtag">Samudera Catering</span><span class="vtag">KDM Catering</span><span class="vtag">Celdi Catering</span><span class="vtag">Zulfa Catering</span><span class="vtag">Minity Catering</span></div></div>
-  <div class="vcats"><div class="vcat">Dekorasi</div><div class="vtags"><span class="vtag">Aksen Decoration</span><span class="vtag">Little Flowers</span><span class="vtag">Florka Decor</span><span class="vtag">Spechelle Decoration</span><span class="vtag">Alinea Decoration</span><span class="vtag">Groove Party Decor</span><span class="vtag">Ratu Decoration</span></div></div>
-  <div class="vcats"><div class="vcat">MUA & Attire</div><div class="vtags"><span class="vtag">Naire Official</span><span class="vtag">Ayung Berinda</span><span class="vtag">Laviena Wedding Gallery</span><span class="vtag">Lucky Hakim</span><span class="vtag">Adi Rustana</span></div></div>
-  <div class="vcats"><div class="vcat">Dokumentasi</div><div class="vtags"><span class="vtag">Nesnumoto</span><span class="vtag">Alura Photography</span><span class="vtag">Orbit Photo</span><span class="vtag">Polar Photography</span><span class="vtag">Hourr Photo</span></div></div>
-  <div class="vcats"><div class="vcat">Entertainment</div><div class="vtags"><span class="vtag">Cikallia Music</span><span class="vtag">Wijaya Music</span><span class="vtag">Treegie Music</span><span class="vtag">Electra Music</span><span class="vtag">KPH Music</span></div></div>
+  <div class="vcats"><div class="vcat">Catering</div><div class="vtags"><span class="vtag">Destiny Catering</span><span class="vtag">Kartika Catering</span><span class="vtag">Samudera Catering</span><span class="vtag">KDM Catering</span><span class="vtag">Celdi Catering</span><span class="vtag">Zulfa Catering</span><span class="vtag">Minity Catering</span><span class="vtag">Asparagus Catering</span></div></div>
+  <div class="vcats"><div class="vcat">Dekorasi</div><div class="vtags"><span class="vtag">Aksen Decoration</span><span class="vtag">Little Flowers</span><span class="vtag">Florka Decor</span><span class="vtag">Spechelle Decoration</span><span class="vtag">Alinea Decoration</span><span class="vtag">Groove Party Decor</span><span class="vtag">Ratu Decoration</span><span class="vtag">Valentine Decoration</span><span class="vtag">Dimensi Wedding Art</span><span class="vtag">Rafafi Decoration</span><span class="vtag">Troops Decoration</span><span class="vtag">Akaruna Decoration</span><span class="vtag">Kayuku Decoration</span></div></div>
+  <div class="vcats"><div class="vcat">MUA & Attire</div><div class="vtags"><span class="vtag">Naire Official</span><span class="vtag">Ayung Berinda</span><span class="vtag">Laviena Wedding Gallery</span><span class="vtag">Lucky Hakim</span><span class="vtag">Adi Rustana</span><span class="vtag">Raden Annisa Brides</span></div></div>
+  <div class="vcats"><div class="vcat">Dokumentasi</div><div class="vtags"><span class="vtag">Nesnumoto</span><span class="vtag">Alura Photography</span><span class="vtag">Orbit Photo</span><span class="vtag">Polar Photography</span><span class="vtag">Hourr Photo</span><span class="vtag">Nalova Fotografi</span><span class="vtag">Visuel Project</span></div></div>
+  <div class="vcats"><div class="vcat">Entertainment</div><div class="vtags"><span class="vtag">Cikallia Music</span><span class="vtag">Wijaya Music</span><span class="vtag">Treegie Music</span><span class="vtag">Electra Music</span><span class="vtag">KPH Music</span><span class="vtag">Gege Gumilar</span></div></div>
   <div class="vcats"><div class="vcat">Upacara tradisional</div><div class="vtags"><span class="vtag">Nyentrik Production</span><span class="vtag">Inten Dewangga</span><span class="vtag">Campernik Enterprise</span><span class="vtag">Ambunsuri</span><span class="vtag">Torrozjau</span></div></div>
   <div class="sep"></div>
   <div class="sec-title" style="font-size:.9rem">Rekomendasi venue Bandung</div>
@@ -510,7 +517,7 @@ body{font-family:'DM Sans',sans-serif;background:#FAF6F2;color:#2C1810;max-width
   <div style="font-size:10px;font-weight:500;color:#7A6055;margin-bottom:.3rem">Gedung & ballroom</div>
   <div class="venue-tags" style="margin-bottom:.6rem"><span class="venue-tag">Graha Pos</span><span class="venue-tag">Balai Sartika</span><span class="venue-tag">Kologdam</span><span class="venue-tag">Mepro Hall</span><span class="venue-tag">Puri Suryalaya</span><span class="venue-tag">Peta Park Outdoor</span><span class="venue-tag">Graha Pindad</span><span class="venue-tag">Bumi Samami</span><span class="venue-tag">Sutan Raja</span><span class="venue-tag">The Hive</span><span class="venue-tag">Bumi Sangkuriang</span><span class="venue-tag">Istana Kana</span><span class="venue-tag">Graha Sanusi UNPAD</span></div>
   <div style="font-size:10px;font-weight:500;color:#7A6055;margin-bottom:.3rem">Convention & grand ballroom</div>
-  <div class="venue-tags" style="margin-bottom:.6rem"><span class="venue-tag">Sudirman Grand Ballroom</span><span class="venue-tag">Bandung Convention Centre</span><span class="venue-tag">PUSDAI</span><span class="venue-tag">Graha Batununggal</span><span class="venue-tag">Imah Seniman</span><span class="venue-tag">Oemah Kayana</span><span class="venue-tag">Sarajiwa Ballroom</span></div>
+  <div class="venue-tags" style="margin-bottom:.6rem"><span class="venue-tag">Sudirman Grand Ballroom</span><span class="venue-tag">Bandung Convention Centre</span><span class="venue-tag">PUSDAI</span><span class="venue-tag">Imah Seniman</span><span class="venue-tag">Oemah Kayana</span><span class="venue-tag">Sarajiwa Ballroom</span><span class="venue-tag">Bumi Permasih</span><span class="venue-tag">Bumi Tarate</span></div>
   <div style="font-size:10px;font-weight:500;color:#7A6055;margin-bottom:.3rem">Hotel</div>
   <div class="venue-tags"><span class="venue-tag">EL Hotel</span><span class="venue-tag">Holiday Inn</span><span class="venue-tag">Mercure Setiabudi</span><span class="venue-tag">Harris Hotel</span><span class="venue-tag">Sheraton</span><span class="venue-tag">Malaka Hotel</span><span class="venue-tag">Savoy Homan</span><span class="venue-tag">Aryaduta</span><span class="venue-tag">Ibis TSM</span><span class="venue-tag">Papandayan</span><span class="venue-tag">Trans Hotel</span><span class="venue-tag">Pullman</span><span class="venue-tag">Intercontinental</span><span class="venue-tag">The Gaia Hotel</span><span class="venue-tag">Indigo Hotel</span></div>
 </div>
@@ -541,13 +548,17 @@ body{font-family:'DM Sans',sans-serif;background:#FAF6F2;color:#2C1810;max-width
   <a class="cta-btn" href="https://wa.me/628987841273?text=Halo%20Megrashy%2C%20saya%20sudah%20lihat%20pricelist%20dan%20ingin%20konsultasi.%0A%0ANama%3A%0ATanggal%20acara%3A%0AVenue%3A%0APerkiraan%20tamu%3A%0APaket%20yang%20diminati%3A">Mulai konsultasi →</a>
 </div>
 
+<div class="toast" id="tabToast" role="status" aria-live="polite"></div>
 <div class="footer">© 2026 Megrashy Wedding Planner · Bandung</div>
 
 <script>
+var tabNames={wo:'WO D-Day',planner:'Wedding Planner','package':'Full Package',venue:'Package + Venue',vendor:'List Vendor'},toastT;
 function switchTab(id){
   var ids=['wo','planner','package','venue','vendor'];
+  var tt=document.getElementById('tabToast');tt.className='toast t-'+id+' show';tt.textContent='Kamu melihat '+tabNames[id];clearTimeout(toastT);toastT=setTimeout(function(){tt.classList.remove('show')},1800);
   document.querySelectorAll('.tab').forEach(function(t,i){t.classList.toggle('active',ids[i]===id)});
   document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id===id)});
+  var at=document.querySelector('.tab.active'),tb=document.querySelector('.tabs');if(at&&tb)tb.scrollTo({left:at.offsetLeft-(tb.clientWidth-at.offsetWidth)/2,behavior:'smooth'});
 }
 function switchPkg(id){
   document.querySelectorAll('.pkg-sw-btn').forEach(function(b,i){b.classList.toggle('active',['meranti','mahoni'][i]===id)});
